@@ -1,0 +1,3 @@
+[submodule ".agents/skills/cara-propria"]
+	path = .agents/skills/cara-propria
+	url = https://github.com/matheusmongarde/cara-propria.git
