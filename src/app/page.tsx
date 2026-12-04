@@ -12,12 +12,14 @@ import { ContactSection } from "@/components/sections/ContactSection";
 export default function HomePage() {
   return (
     <main className="flex min-h-screen flex-col items-center w-full pb-12 md:pb-16">
-      <HeroSection />
-      <DriveAuditFeature />
+      <div className="field-cover"><div className="field-spread">
+        <HeroSection />
+        <DriveAuditFeature />
+      </div></div>
       <ProjectsSection />
       <ExperienceSection />
       <AboutSection />
-      <DomainsSection />
+      <details className="technical-index"><summary>Consultar áreas de atuação</summary><DomainsSection /></details>
       <SkillsSection />
       <TechLabSection />
       <StudiesSection />

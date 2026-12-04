@@ -88,19 +88,19 @@ export function DriveAuditFeature() {
     <section
       id="drive-audit"
       aria-labelledby={headingId}
-      className="w-full bg-[#f3efe5] text-[#18201c]"
+      className="field-case"
     >
-      <div className="mx-auto max-w-6xl px-6 pb-14 pt-8 md:pb-24 md:pt-14">
-        <div className="grid items-center gap-8 border-t border-[#a3b2a5] pt-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-16 lg:pt-14">
+      <div className="field-case-inner">
+        <div className="field-case-layout">
           <div className="min-w-0">
             <h2
               id={headingId}
               className="max-w-[18ch] text-3xl font-semibold leading-[1.08] tracking-[-0.04em] sm:text-5xl"
             >
-              Quem tem acesso a quê no Google Drive?
+              Quem tem acesso a esta pasta?
             </h2>
             <p className="mt-5 max-w-md text-base leading-relaxed text-[#46554c]">
-              Automatizei a auditoria de permissões em drives compartilhados com Google Apps Script. A rotina transforma a árvore de pastas e seus acessos em um relatório para revisão.
+              No Google Drive, um acesso pode vir da pasta acima. Meu script segue essa ligação até o relatório de revisão.
             </p>
             <a
               href="#automacao-auditoria-google-workspace"
@@ -117,11 +117,7 @@ export function DriveAuditFeature() {
           >
             <div
               className="px-3.5 pb-5 pt-4 sm:px-6 sm:pb-6"
-              style={{
-                backgroundImage:
-                  "radial-gradient(ellipse at 50% 35%, #294137 0%, transparent 70%), radial-gradient(#bcebd226 1px, transparent 1px)",
-                backgroundSize: "auto, 16px 16px",
-              }}
+
             >
               <div className="flex flex-wrap items-center justify-between gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.13em] text-[#c4d3ca] sm:text-[11px]">
                 <span>Dados ilustrativos</span>

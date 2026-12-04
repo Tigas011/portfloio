@@ -4,9 +4,9 @@ import { projects } from "@/data/projects";
 
 export function ProjectsSection() {
   return (
-    <section id="projetos" aria-labelledby="projects-title" className="mx-auto w-full max-w-6xl px-6 pb-16 pt-8 md:pb-24">
+    <section id="projetos" aria-labelledby="projects-title" className="project-notes">
       <h2 id="projects-title" className="mb-8 text-3xl font-semibold tracking-tight text-[#f3efe5] md:text-5xl">
-        Projetos
+        Notas de implementação
       </h2>
       {projects.map((project) => (
         <article
@@ -22,7 +22,6 @@ export function ProjectsSection() {
             <h3 id={`${project.slug}-title`} className="text-2xl font-semibold leading-tight tracking-tight text-[#f3efe5] sm:text-3xl">
               {project.title}
             </h3>
-            <p className="mt-4 max-w-prose text-base leading-relaxed text-zinc-300">{project.shortDescription}</p>
             {project.repositoryUrl && (
               <a href={project.repositoryUrl} className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-medium text-[#bcebd2] underline underline-offset-4">
                 Ver código no GitHub <ArrowUpRight size={16} aria-hidden="true" />
@@ -31,11 +30,9 @@ export function ProjectsSection() {
           </div>
           <div className="space-y-5 text-base leading-relaxed text-zinc-300">
             <div>
-              <h4 className="mb-1 font-semibold text-[#f3efe5]">O problema</h4>
               <p>{project.problem}</p>
             </div>
             <div>
-              <h4 className="mb-1 font-semibold text-[#f3efe5]">O que fiz</h4>
               <p>{project.solution}</p>
             </div>
             {(project.architectureSteps.length > 0 || project.technologies.length > 0) && (
