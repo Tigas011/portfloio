@@ -8,22 +8,36 @@ import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { TechLabSection } from "@/components/sections/TechLabSection";
 import { StudiesSection } from "@/components/sections/StudiesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { SignalLines } from "@/components/interactive/SignalLines";
 
 export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center w-full pb-12 md:pb-16">
-      <div className="field-cover"><div className="field-spread">
+    <main>
+      <div className="field-cover">
         <HeroSection />
+        <SignalLines route="crossing" />
         <DriveAuditFeature />
-      </div></div>
+      </div>
       <ProjectsSection />
-      <ExperienceSection />
-      <AboutSection />
-      <details className="technical-index"><summary>Consultar áreas de atuação</summary><DomainsSection /></details>
-      <SkillsSection />
+      <SignalLines route="loop" />
+      <div className="chapter">
+        <ExperienceSection />
+        <AboutSection />
+        <details className="technical-index">
+          <summary>Consultar áreas de atuação</summary>
+          <DomainsSection />
+        </details>
+      </div>
+      <SignalLines route="return" />
+      <div className="chapter chapter-right">
+        <SkillsSection />
+      </div>
       <TechLabSection />
       <StudiesSection />
-      <ContactSection />
+      <SignalLines route="crossing" />
+      <div className="chapter">
+        <ContactSection />
+      </div>
     </main>
   );
 }

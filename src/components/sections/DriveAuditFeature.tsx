@@ -78,7 +78,7 @@ export function DriveAuditFeature() {
     <motion.span
       layoutId={reduceMotion ? undefined : "external-access"}
       transition={{ duration: 0.4, ease: "easeInOut" }}
-      className="inline-flex w-fit items-center rounded-sm bg-[#f4ce9b] px-1.5 py-0.5 text-[11px] font-semibold text-[#49321c]"
+      className="inline-flex w-fit items-center rounded-sm bg-[#f4ce9b] px-1.5 py-0.5 text-xs font-semibold text-[#49321c]"
     >
       Externo
     </motion.span>
@@ -119,7 +119,7 @@ export function DriveAuditFeature() {
               className="px-3.5 pb-5 pt-4 sm:px-6 sm:pb-6"
 
             >
-              <div className="flex flex-wrap items-center justify-between gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.13em] text-[#c4d3ca] sm:text-[11px]">
+              <div className="flex flex-wrap items-center justify-between gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.13em] text-[#c4d3ca]">
                 <span>Dados ilustrativos</span>
                 <span aria-hidden="true" className="tabular-nums text-[#bcebd2]">
                   0{stage + 1} / 0{stages.length}
@@ -146,7 +146,7 @@ export function DriveAuditFeature() {
                           <ul className="ml-4 space-y-2 border-l border-[#6c897a] pb-1 pl-4 pt-3">
                             <li className="relative flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-md border border-[#506759] bg-[#202b24] px-2.5 py-2 text-xs before:absolute before:-left-[17px] before:top-1/2 before:w-4 before:border-t before:border-[#6c897a] sm:text-sm">
                               <span className="inline-flex items-center gap-2"><Folder size={15} />Operações</span>
-                              <span className="text-[11px] text-[#bcebd2]">Herdado</span>
+                              <span className="text-xs text-[#bcebd2]">Herdado</span>
                             </li>
                             <li className="relative flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-md border border-[#506759] bg-[#202b24] px-2.5 py-2 text-xs before:absolute before:-left-[17px] before:top-1/2 before:w-4 before:border-t before:border-[#6c897a] sm:text-sm">
                               <span className="inline-flex items-center gap-2"><Folder size={15} />Parceiros</span>

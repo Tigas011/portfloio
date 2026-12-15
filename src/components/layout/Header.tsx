@@ -7,7 +7,7 @@ import { dictionaryPtBR } from "@/data/dictionary";
 
 const { author, navigation } = dictionaryPtBR;
 const navLinks = [
-  { href: "#projetos", label: navigation.projects },
+  { href: "#drive-audit", label: navigation.projects },
   { href: "#experiencia", label: navigation.experience },
   { href: "#competencias", label: navigation.skills },
   { href: "#tech-lab", label: navigation.techLab },
@@ -37,18 +37,18 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#3b4b42] bg-[#18201c] text-[#f3efe5]">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-6">
+      <div className="mx-auto flex h-16 max-w-[75rem] items-center justify-between gap-3 px-6">
         <Link
-          href="/"
+          href="#top"
           onClick={() => setMobileMenuOpen(false)}
           className={`flex min-h-[2.75rem] items-center gap-2.5 rounded-sm text-sm font-semibold hover:text-[#bcebd2] motion-safe:transition-colors ${focusRing}`}
           aria-label={`${author.name}, início`}
         >
           <span
             aria-hidden="true"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-[#bcebd2] font-mono text-xs font-bold text-[#18201c]"
+            className="grid h-8 w-8 shrink-0 place-items-center font-serif text-2xl italic tracking-tighter text-[#bcebd2]"
           >
-            TS
+            TA
           </span>
           {author.name}
         </Link>
@@ -81,7 +81,7 @@ export function Header() {
               onClick={() => setMobileMenuOpen(false)}
               className={`inline-flex min-h-[2.75rem] items-center rounded-sm px-2.5 text-sm font-medium motion-safe:transition-colors lg:whitespace-nowrap ${focusRing} ${
                 href === "#contato"
-                  ? "bg-[#bcebd2] text-[#18201c] hover:bg-[#d5f2e3]"
+                  ? "underline underline-offset-4 text-[#bcebd2] hover:text-white"
                   : "text-[#d8ded8] hover:bg-[#293b32] hover:text-[#f3efe5]"
               }`}
             >

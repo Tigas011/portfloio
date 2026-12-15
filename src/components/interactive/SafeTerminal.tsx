@@ -119,7 +119,7 @@ export function SafeTerminal() {
           <button
             type="button"
             onClick={() => setHistory([])}
-            className="p-1.5 rounded hover:bg-graphite-850 text-zinc-500 hover:text-zinc-300 transition-colors"
+            className="grid size-11 place-items-center rounded hover:bg-graphite-850 text-zinc-300 hover:text-zinc-300 transition-colors"
             title="Limpar terminal (clear)"
             aria-label="Limpar histórico do terminal"
           >
@@ -130,7 +130,7 @@ export function SafeTerminal() {
 
       {/* Barra de Comandos Rápidos Sugeridos */}
       <div className="px-4 py-2 bg-graphite-900/60 border-b border-subtle flex flex-wrap items-center gap-2">
-        <span className="text-[11px] text-zinc-500 flex items-center gap-1 mr-1">
+        <span className="text-xs text-zinc-300 flex items-center gap-1 mr-1">
           <HelpCircle className="w-3 h-3" aria-hidden="true" />
           <span>SUGESTÕES:</span>
         </span>
@@ -139,7 +139,7 @@ export function SafeTerminal() {
             key={cmd.id}
             type="button"
             onClick={() => executeCommand(cmd.command)}
-            className="px-2.5 py-1 rounded bg-graphite-950 border border-subtle hover:border-zinc-700 text-zinc-300 hover:text-emerald-400 text-xs transition-colors"
+            className="px-2.5 min-h-11 py-1 rounded bg-graphite-950 border border-subtle hover:border-zinc-700 text-zinc-300 hover:text-emerald-400 text-xs transition-colors"
           >
             $ {cmd.command}
           </button>
@@ -147,7 +147,7 @@ export function SafeTerminal() {
         <button
           type="button"
           onClick={() => executeCommand("help")}
-          className="px-2 py-1 rounded bg-graphite-950 border border-subtle hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 text-xs transition-colors"
+          className="px-2 min-h-11 py-1 rounded bg-graphite-950 border border-subtle hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 text-xs transition-colors"
         >
           $ help
         </button>

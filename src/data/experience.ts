@@ -7,7 +7,7 @@ export const experience: ExperienceItem[] = [
     periodLabel: "Jul 2026 – Atual",
     environmentType: "Inside Soluções e Gestão de TI — Infraestrutura & Cloud",
     summary:
-      "Responsável pela sustentação crítica de ambientes corporativos híbridos, governança de identidades e acessos (IAM), automação de processos operacionais via PowerShell e Scripts, além da administração de redes, firewalls pfSense e centrais PABX Yeastar.",
+      "Investigo falhas de rede e de acesso em ambientes Windows e Linux. Administro o Microsoft 365, os firewalls pfSense e a telefonia Yeastar. Uso PowerShell para automatizar a criação e a remoção de contas.",
     responsibilities: [
       "Automação Cloud & Governança: Gestão de Microsoft 365 e Exchange Online, otimizando o tempo operacional no onboarding/offboarding através de scripts em PowerShell e políticas de grupo (GPO).",
       "Sustentação de Sistemas & ERP: Sustentação crítica e resolução de incidentes fiscais/operacionais em sistemas ERP, prevenindo paradas no faturamento de ambientes corporativos.",
@@ -34,7 +34,7 @@ export const experience: ExperienceItem[] = [
     periodLabel: "Dez 2025 – Jul 2026",
     environmentType: "Inside Soluções e Gestão de TI — Suporte Técnico",
     summary:
-      "Manutenção de alta taxa de resolução no primeiro contato (FCR) e cumprimento rigoroso de SLAs, com triagem técnica estruturada de incidentes para redução do TMA e retrabalho da equipe de infraestrutura.",
+      "Atendia chamados de Windows, Office e rede local. Quando precisava acionar a infraestrutura, registrava os testes e os logs para a equipe continuar a investigação.",
     responsibilities: [
       "Resolução e Métricas de SLA: Manutenção de alta taxa de resolução no primeiro contato (FCR) e cumprimento de SLA no atendimento de hardware, sistemas operacionais Windows, Office e redes locais.",
       "Triagem e Escalonamento Qualificado: Estruturação da triagem técnica de incidentes N1/N2 com registro padronizado de logs, reduzindo o retrabalho da equipe de infraestrutura e o tempo médio de atendimento (TMA).",
@@ -54,7 +54,7 @@ export const experience: ExperienceItem[] = [
     periodLabel: "Mar 2025 – Dez 2025",
     environmentType: "Inside Soluções e Gestão de TI — Suporte Operacional",
     summary:
-      "Suporte ágil presencial e remoto, manutenção preventiva de estações de trabalho, padronização de ambientes e controle de inventário de ativos de TI.",
+      "Fazia atendimento remoto e presencial, preparava as estações de trabalho e mantinha o inventário de equipamentos em dia.",
     responsibilities: [
       "Diagnóstico e Suporte Operacional: Suporte ágil presencial e remoto, manutenção preventiva de estações de trabalho, padronização de ambientes e controle de inventário de ativos.",
     ],
