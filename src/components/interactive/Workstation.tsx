@@ -53,9 +53,9 @@ export function Workstation() {
           <rect x="29" y="13" width="185" height="123" rx="17" fill="var(--ink)" />
           <rect x="29" y="13" width="185" height="123" rx="17" fill="url(#screen-lines)" />
           <g stroke="none" fill="var(--mint)" fontFamily="monospace" fontSize="16">
-            <text x="46" y="55">$ whoami</text>
-            <text x="46" y="80">thiago</text>
-            <text x="46" y="109">$</text>
+            <text className="boot-command" x="46" y="55">$ whoami</text>
+            <text className="boot-result" x="46" y="80">thiago</text>
+            <text className="boot-result" x="46" y="109">$</text>
             <rect x="65" y="96" width="10" height="15" className="prompt-cursor" />
           </g>
           <path d="M25 157h27m132 0h15" />

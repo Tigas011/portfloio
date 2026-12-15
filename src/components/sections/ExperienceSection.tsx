@@ -29,7 +29,7 @@ export function ExperienceSection() {
         <h3 className="pb-4 text-base font-semibold text-[#bcebd2]">
           {employer}
         </h3>
-        <ul className="divide-y divide-[#39443d] border-y border-[#39443d]">
+        <ul className="career-path divide-y divide-[#39443d] border-y border-[#39443d]">
           {experience.map((item) => (
             <li
               key={item.id}
