@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { useMotionPreference } from "@/components/interactive/MotionPreference";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import {
   ArrowDown,
   ArrowRight,
@@ -38,7 +39,7 @@ const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:o
 
 export function DriveAuditFeature() {
   const headingId = useId();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = !useMotionPreference().enabled;
   const [stage, setStage] = useState(0);
   const [playing, setPlaying] = useState(false);
 

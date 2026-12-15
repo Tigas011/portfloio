@@ -2,7 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { useMotionPreference } from "@/components/interactive/MotionPreference";
+import { Menu, X, Play, Pause } from "lucide-react";
 import { dictionaryPtBR } from "@/data/dictionary";
 
 const { author, navigation } = dictionaryPtBR;
@@ -20,6 +21,8 @@ const focusRing =
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const { enabled, toggle } = useMotionPreference();
+  const MotionIcon = enabled ? Pause : Play;
   const navId = useId();
 
   useEffect(() => {
@@ -37,7 +40,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#3b4b42] bg-[#18201c] text-[#f3efe5]">
-      <div className="mx-auto flex h-16 max-w-[75rem] items-center justify-between gap-3 px-6">
+      <div className="mx-auto flex h-16 max-w-[75rem] items-center justify-between gap-2 px-4 sm:px-6">
         <Link
           href="#top"
           onClick={() => setMobileMenuOpen(false)}
@@ -50,8 +53,17 @@ export function Header() {
           >
             TA
           </span>
-          {author.name}
+          <span className="hidden min-[480px]:inline">{author.name}</span>
         </Link>
+
+        <button
+          type="button"
+          onClick={toggle}
+          className={`ml-auto inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-sm px-2 text-xs font-medium text-[#bcebd2] hover:text-white lg:order-last lg:ml-2 lg:pl-4 lg:border-l lg:border-[#506459] ${focusRing}`}
+        >
+          <MotionIcon aria-hidden="true" className="size-3.5 fill-current" />
+          {enabled ? "Pausar animações" : "Ativar animações"}
+        </button>
 
         <button
           ref={menuButton}
@@ -72,7 +84,7 @@ export function Header() {
         <nav
           id={navId}
           aria-label="Navegação principal"
-          className={`${mobileMenuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh_-_4rem)] flex-col gap-1 overflow-y-auto border-y border-[#3b4b42] bg-[#18201c] px-6 py-3 lg:static lg:flex lg:max-h-none lg:flex-row lg:items-center lg:gap-1.5 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 xl:gap-3`}
+          className={`${mobileMenuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh_-_4rem)] flex-col gap-1 overflow-y-auto border-y border-[#3b4b42] bg-[#18201c] px-6 py-3 lg:static lg:ml-auto lg:flex lg:max-h-none lg:flex-row lg:items-center lg:gap-1.5 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 xl:gap-3`}
         >
           {navLinks.map(({ href, label }) => (
             <a

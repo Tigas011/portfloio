@@ -120,7 +120,7 @@ main :is(#experiencia,#competencias,#contato) { padding-block: 1.5rem 4rem; }
   .byline-role { font-size: .75rem; letter-spacing: .02em; }
   .byline-note { margin: 1.25rem 0; }
 }
-@media (prefers-reduced-motion: no-preference) {
+:where(html[data-motion="on"]) {
   .prompt-cursor { animation: type-cursor 1.1s 1.3s steps(2, jump-none) 3; }
   @supports (animation-timeline: view()) {
     .workstation {
@@ -132,13 +132,13 @@ main :is(#experiencia,#competencias,#contato) { padding-block: 1.5rem 4rem; }
 }
 @keyframes type-cursor { 50% { opacity: 0; } }
 @keyframes lift { to { transform: translateY(9%) rotate(-3deg); } }
-@media (prefers-reduced-motion: reduce) {
+:where(html:not([data-motion="on"])) {
   .animate-pulse { animation: none; }
 }
 
 .dial { transform-origin: 321px 251px; }
 
-@media (prefers-reduced-motion: no-preference) {
+:where(html[data-motion="on"]) {
   @supports (animation-timeline: view()) {
     .dial {
       animation: dial-turn linear both;
@@ -151,7 +151,7 @@ main :is(#experiencia,#competencias,#contato) { padding-block: 1.5rem 4rem; }
   .shell-lab dl { display: none; }
   .shell-lab p { margin-bottom: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
+:where(html:not([data-motion="on"])) {
   .signal-lines path { stroke-dasharray: none; }
   .signal-pulse { display: none; }
 }
@@ -186,8 +186,9 @@ main :is(#experiencia,#competencias,#contato) { padding-block: 1.5rem 4rem; }
   .career-path > li::before, .career-path > li::after { top: 1.875rem; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :root { --ease-out: cubic-bezier(.18,.78,.22,1); }
+:where(html[data-motion="on"]) {
+  --ease-out: cubic-bezier(.18,.78,.22,1);
+  scroll-behavior: smooth;
   .signature h1 { animation: signature-in .85s var(--ease-out); }
   .byline-note, .byline-links { animation: rise-in .7s .18s var(--ease-out) backwards; }
   .byline-links { animation-delay: .28s; }
@@ -298,7 +299,7 @@ main :is(#experiencia,#competencias,#contato) { padding-block: 1.5rem 4rem; }
     mask-image: linear-gradient(to right, black, rgb(0 0 0 / .15) 13% 87%, black);
   }
 }
-@media (prefers-reduced-motion: reduce) {
+:where(html:not([data-motion="on"])) {
   .network-backdrop { display: none; }
 }
 
@@ -336,7 +337,7 @@ main details[open]:not([data-closing]) > summary::after { transform: rotate(135d
   border-radius: 50%;
   background: var(--signal);
 }
-@media (prefers-reduced-motion: no-preference) {
+:where(html[data-motion="on"]) {
   main summary::after, main summary svg { transition: transform .45s var(--ease-out); }
   main details[data-closing] > summary svg { transform: rotate(0deg); }
   .project-notes details {

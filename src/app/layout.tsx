@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { MotionProvider } from "@/components/interactive/MotionPreference";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
@@ -87,7 +88,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className="dark motion-safe:scroll-smooth">
+    <html lang="pt-BR" className="dark">
       <head>
         <script
           type="application/ld+json"
@@ -95,11 +96,13 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans bg-graphite-950 text-zinc-100 antialiased min-h-screen flex flex-col">
-        <Header />
-        <div className="flex-1 w-full">
-          {children}
-        </div>
-        <Footer />
+        <MotionProvider>
+          <Header />
+          <div className="flex-1 w-full">
+            {children}
+          </div>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

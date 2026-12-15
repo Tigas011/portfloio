@@ -1,5 +1,6 @@
 "use client";
 
+import { useMotionPreference } from "@/components/interactive/MotionPreference";
 import { useEffect, useRef } from "react";
 
 const turn = Math.PI * 2;
@@ -88,13 +89,15 @@ function drawNetwork(ctx: CanvasRenderingContext2D, width: number, height: numbe
 export function NetworkBackdrop() {
   const canvas = useRef<HTMLCanvasElement>(null);
 
+  const { enabled } = useMotionPreference();
   useEffect(() => {
+    if (!enabled) return;
     const element = canvas.current;
     const ctx = element?.getContext("2d");
     if (!element || !ctx) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
-    let position = window.scrollY;
+    // Ease into the current section even when enabled halfway down the page.
+    let position = Math.max(0, window.scrollY - 240);
     let width = 0;
     let height = 0;
 
@@ -107,34 +110,30 @@ export function NetworkBackdrop() {
     }
 
     function schedule() {
-      if (!frame && !reduced.matches) frame = requestAnimationFrame(render);
+      if (!frame) frame = requestAnimationFrame(render);
     }
 
     const resize = () => {
       cancelAnimationFrame(frame);
       frame = 0;
-      if (reduced.matches) return;
       width = element.clientWidth;
       height = element.clientHeight;
       const ratio = Math.min(window.devicePixelRatio, 1.5);
       element.width = Math.round(width * ratio);
       element.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      position = window.scrollY;
       schedule();
     };
 
     resize();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", resize);
-    reduced.addEventListener("change", resize);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", resize);
-      reduced.removeEventListener("change", resize);
     };
-  }, []);
+  }, [enabled]);
 
   return <canvas ref={canvas} aria-hidden="true" className="network-backdrop" />;
 }

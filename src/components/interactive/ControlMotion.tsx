@@ -1,5 +1,6 @@
 "use client";
 
+import { useMotionPreference } from "@/components/interactive/MotionPreference";
 import { useEffect } from "react";
 
 const easing = "cubic-bezier(.2,.75,.25,1)";
@@ -58,10 +59,11 @@ function togglePanel(panel: HTMLDetailsElement, summary: HTMLElement) {
 }
 
 export function ControlMotion() {
+  const { enabled } = useMotionPreference();
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!enabled) return;
     function onClick(event: MouseEvent) {
-      if (event.defaultPrevented || reduced.matches || !(event.target instanceof Element)) return;
+      if (event.defaultPrevented || !(event.target instanceof Element)) return;
       const control = event.target.closest<HTMLElement>("button, a, summary");
       if (!control || !control.closest("header, main, footer") || !control.animate) return;
       const panel = control.parentElement;
@@ -74,6 +76,6 @@ export function ControlMotion() {
     }
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, []);
+  }, [enabled]);
   return null;
 }
