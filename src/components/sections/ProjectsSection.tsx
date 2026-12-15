@@ -37,7 +37,10 @@ export function ProjectsSection() {
             </div>
             {(project.architectureSteps.length > 0 || project.technologies.length > 0) && (
               <details className="border-y border-white/15">
-                <summary className="cursor-pointer py-3 font-semibold text-[#bcebd2]">Ver etapas e tecnologias</summary>
+                <summary className="cursor-pointer py-3 font-semibold text-[#bcebd2]">
+                  <span className="when-closed">Ver etapas e tecnologias</span>
+                  <span className="when-open">Ocultar etapas e tecnologias</span>
+                </summary>
                 <FlowDiagram steps={project.architectureSteps} />
                 <p className="pb-4 text-sm leading-relaxed text-zinc-400">{project.technologies.join(" · ")}</p>
               </details>

@@ -1,3 +1,5 @@
+import { NetworkBackdrop } from "@/components/interactive/NetworkBackdrop";
+import { ControlMotion } from "@/components/interactive/ControlMotion";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { DriveAuditFeature } from "@/components/sections/DriveAuditFeature";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -13,6 +15,8 @@ import { SignalLines } from "@/components/interactive/SignalLines";
 export default function HomePage() {
   return (
     <main>
+      <NetworkBackdrop />
+      <ControlMotion />
       <div className="field-cover">
         <HeroSection />
         <SignalLines route="crossing" />

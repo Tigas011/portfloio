@@ -23,14 +23,14 @@ body { color: var(--foreground); background: var(--background); }
 ::selection { background: var(--mint); color: var(--ink); }
 main :where(section[id], article[id]) { scroll-margin-top: 5rem; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-main { overflow: clip; background: var(--background); }
+main { isolation: isolate; overflow: clip; background: var(--background); }
 main h2 { text-wrap: balance; }
 main :is(#experiencia, #sobre, #competencias, #estudos, #contato, #tech-lab) h2,
 .field-case h2, .project-notes h2 {
   font: normal clamp(2.4rem, 4.2vw, 4rem)/1.04 Georgia, serif;
   letter-spacing: -.035em;
 }
-.field-cover { background: var(--paper); color: var(--ink); }
+.field-cover { color: var(--ink); }
 .byline {
   display: grid;
   align-items: center;
@@ -80,7 +80,7 @@ main :is(#experiencia, #sobre, #competencias, #estudos, #contato, #tech-lab) h2,
 .field-case figure { min-width: 0; background: var(--ink); }
 .field-case h2 { max-width: 15ch; }
 .project-notes {
-  background: #e0e8dc;
+  --surface: #e0e8dc;
   color: var(--ink);
   padding: clamp(3rem,6vw,5rem) var(--gutter) 2rem;
 }
@@ -89,7 +89,7 @@ main :is(#experiencia, #sobre, #competencias, #estudos, #contato, #tech-lab) h2,
 .project-notes article :is(h3,p,h4) { color: var(--ink); }
 .project-notes article a, .project-notes article summary { color: var(--forest); }
 .project-notes article details { border-color: var(--rule); }
-.project-notes article details[open] { background: var(--ink); color: var(--paper); padding-inline: 1rem; }
+.project-notes article details[open] { background: var(--ink); color: var(--paper); }
 .project-notes article details[open] :is(summary,p,h4) { color: var(--paper); }
 main :is(#experiencia,#competencias,#contato) { padding-block: 1.5rem 4rem; }
 #experiencia > div:first-child, #contato > div { border-top: 0; padding-top: 0; }
@@ -101,7 +101,6 @@ main :is(#experiencia,#competencias,#contato) { padding-block: 1.5rem 4rem; }
   display: grid;
   align-items: start;
   gap: 2rem;
-  background: var(--paper);
   color: var(--ink);
 }
 .shell-lab h2 { max-width: 13ch; }
@@ -137,47 +136,18 @@ main :is(#experiencia,#competencias,#contato) { padding-block: 1.5rem 4rem; }
   .animate-pulse { animation: none; }
 }
 
-/* Contour lines continue behind the margins, away from the reading column. */
-.chapter { position: relative; isolation: isolate; }
-.chapter::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  width: clamp(20rem, 62vw, 76rem);
-  aspect-ratio: 1;
-  top: 0;
-  left: 0;
-  translate: -68% -10%;
-  background: repeating-radial-gradient(ellipse at center, transparent 0 9px, var(--mint) 9px 10px);
-  opacity: .26;
-  mask-image: linear-gradient(to right, black 65%, transparent 97%);
-  border-radius: 50%;
-}
-.chapter-right::before { left: auto; right: 0; translate: 68% -10%; scale: -1 1; }
 .dial { transform-origin: 321px 251px; }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .chapter::before {
-      animation: trace linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 85%;
-    }
     .dial {
       animation: dial-turn linear both;
       animation-timeline: view();
     }
   }
 }
-@keyframes trace {
-  from { opacity: 0; transform: translateY(-8%) scale(.75); }
-  45% { opacity: .32; }
-  to { opacity: .12; transform: translateY(23%) scale(1.14); }
-}
 @keyframes dial-turn { to { transform: rotate(100deg); } }
 @media (max-width: 55.99rem) {
-  .chapter::before { opacity: .14; mask-image: linear-gradient(to right, black 61%, transparent 78%); }
   .shell-lab dl { display: none; }
   .shell-lab p { margin-bottom: 0; }
 }
@@ -238,16 +208,6 @@ main :is(#experiencia,#competencias,#contato) { padding-block: 1.5rem 4rem; }
   #lista-competencias > div, #tech-lab .overflow-y-auto > div:last-of-type {
     animation: rise-in .35s var(--ease-out);
   }
-  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
-    main details::details-content {
-      interpolate-size: allow-keywords;
-      block-size: 0;
-      overflow: clip;
-      opacity: 0;
-      transition: block-size .38s var(--ease-out), opacity .28s, content-visibility .38s allow-discrete;
-    }
-    main details[open]::details-content { block-size: auto; opacity: 1; }
-  }
   @supports (animation-timeline: scroll()) {
     header::after {
       content: "";
@@ -263,9 +223,9 @@ main :is(#experiencia,#competencias,#contato) { padding-block: 1.5rem 4rem; }
     }
   }
   @supports (animation-timeline: view()) {
-    .field-case-layout > div, .project-notes h2, .project-notes article > div,
-    .career-path > li > div, #sobre h2, #competencias > ul > li, #estudos h2,
-    #contato > div, .shell-lab > div {
+    .field-case-layout h2, .project-notes h2, .project-notes article h3,
+    .career-path h4, #sobre h2, #competencias > ul > li, #estudos h2,
+    #contato h2, .shell-lab h2 {
       animation: rise-in linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 22%;
@@ -286,7 +246,7 @@ main :is(#experiencia,#competencias,#contato) { padding-block: 1.5rem 4rem; }
       animation-timeline: --role;
       animation-range: entry 5% cover 20%;
     }
-    main :is(article > div, .field-case figure, .shell-lab > div, #contato > div, .career-path > li > div):focus-within {
+    main :is(.field-case figure, .shell-lab > div):focus-within {
       animation: none;
     }
   }
@@ -313,3 +273,83 @@ main :is(#experiencia,#competencias,#contato) { padding-block: 1.5rem 4rem; }
 @keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes connect-role { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes mark-role { from { transform: scale(.15); } to { transform: scale(1); } }
+
+/* The drawing shares a stacking context with the chapter backgrounds.
+   Text, links and focus rings stay above the moving lines. */
+.field-cover, .project-notes, .shell-lab { position: relative; }
+.field-cover::before, .project-notes::before, .shell-lab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--surface, var(--paper));
+}
+.network-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  mask-image: linear-gradient(to right, black, rgb(0 0 0 / .78) 6%, rgb(0 0 0 / .14) 16% 84%, rgb(0 0 0 / .78) 94%, black);
+}
+@media (max-width: 55.99rem) {
+  .network-backdrop {
+    mask-image: linear-gradient(to right, black, rgb(0 0 0 / .15) 13% 87%, black);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .network-backdrop { display: none; }
+}
+
+.project-notes details {
+  padding-inline: 1rem;
+  overflow-anchor: none;
+}
+.project-notes summary, .technical-index > summary, #estudos summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  list-style: none;
+}
+main summary::-webkit-details-marker { display: none; }
+.project-notes summary::after, .technical-index > summary::after, #estudos summary::after {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,
+              linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;
+}
+main details[open]:not([data-closing]) > summary::after { transform: rotate(135deg); }
+.project-notes ol { margin: .75rem 0 1.5rem .5rem; padding-left: 1.5rem; }
+.project-notes ol li { position: relative; }
+.project-notes ol li::before {
+  position: absolute;
+  content: "";
+  left: calc(-1.5rem - 5px);
+  top: .45rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  main summary::after, main summary svg { transition: transform .45s var(--ease-out); }
+  main details[data-closing] > summary svg { transform: rotate(0deg); }
+  .project-notes details {
+    transition: background-color .28s, color .28s;
+  }
+  .project-notes details[open] ol { animation: draw-stages .7s var(--ease-out); }
+  main details[data-closing] > :not(summary) { animation: fold-content .32s ease-in forwards; }
+  main button:active, main a:active, header button:active { scale: .97; }
+}
+@keyframes draw-stages {
+  from { clip-path: inset(0 0 100% -2rem); }
+  to { clip-path: inset(0 0 0 -2rem); }
+}
+@keyframes fold-content { to { opacity: 0; translate: 0 -8px; } }
+.project-notes details:not([open]) .when-open,
+.project-notes details[open] .when-closed { display: none; }
